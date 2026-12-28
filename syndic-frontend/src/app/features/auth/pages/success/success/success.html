@@ -1,0 +1,27 @@
+<div class="success-container">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <h1>Connexion réussie !</h1>
+
+        <p>
+            Bienvenue
+            <strong>{{ user()?.firstName }} {{ user()?.lastName }}</strong>.
+        </p>
+
+        <p class="success-description">
+            Vous êtes maintenant connecté à votre espace SYNDICPRO.
+        </p>
+
+        <button (click)="logout()">
+            Se déconnecter
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+
+    </div>
+
+</div>

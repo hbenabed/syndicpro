@@ -1,0 +1,169 @@
+<div class="login-page">
+
+    <!-- LEFT SIDE -->
+    <div class="div01">
+
+        <div class="brand">
+            <div class="avatar">
+                <i class="fa-solid fa-building-user"></i>
+            </div>
+            <h3>SYNDIC<span>PRO</span></h3>
+        </div>
+
+        <div class="div01-01">
+            <h1>
+                Votre copropriété,<br>
+                <span>en toute confiance.</span>
+            </h1>
+
+            <p>
+                Une gestion claire et sécurisée de vos résidences,
+                de vos équipes et de votre quotidien.
+            </p>
+        </div>
+
+        <div class="div01-02">
+            <h5>UN ESPACE ADAPTÉ À CHAQUE RÔLE</h5>
+            <h3>Gestionnaires, syndics et copropriétaires</h3>
+            <p>
+                Retrouvez uniquement les informations et les actions
+                qui vous sont autorisées.
+            </p>
+        </div>
+
+        <footer>
+            SYNDICPRO <span>·</span> Gestion de copropriété
+        </footer>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="div02">
+
+        <div class="form-container">
+
+            <h2>Connexion à SYNDICPRO</h2>
+
+            <p class="form-description">
+                Connectez-vous à votre espace de gestion sécurisé.
+            </p>
+
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+                <!-- EMAIL -->
+                <div class="input-group">
+
+                    <label for="email">
+                        Adresse email <span>*</span>
+                    </label>
+
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            formControlName="email"
+                            placeholder="ahmed@example.com"
+                            [class.invalid]="loginForm.get('email')?.invalid &&
+                                             loginForm.get('email')?.touched"
+                        >
+                    </div>
+
+                    @if (loginForm.get('email')?.touched &&
+                         loginForm.get('email')?.hasError('required')) {
+                        <small class="error-text">
+                            L'adresse email est obligatoire.
+                        </small>
+                    }
+
+                    @if (loginForm.get('email')?.touched &&
+                         loginForm.get('email')?.hasError('email')) {
+                        <small class="error-text">
+                            Veuillez saisir une adresse email valide.
+                        </small>
+                    }
+
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="input-group">
+
+                    <label for="password">
+                        Mot de passe <span>*</span>
+                    </label>
+
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            formControlName="password"
+                            placeholder="••••••••"
+                            [class.invalid]="loginForm.get('password')?.invalid &&
+                                             loginForm.get('password')?.touched"
+                        >
+                    </div>
+
+                    @if (loginForm.get('password')?.touched &&
+                         loginForm.get('password')?.hasError('required')) {
+                        <small class="error-text">
+                            Le mot de passe est obligatoire.
+                        </small>
+                    }
+
+                </div>
+
+
+                <!-- SERVER ERROR -->
+                @if (errorMessage) {
+                    <div class="error-message">
+                        {{ errorMessage }}
+                    </div>
+                }
+
+
+                <!-- FORM OPTIONS -->
+                <div class="form-options">
+                    <label class="remember">
+                        <input type="checkbox">
+                        Se souvenir de moi
+                    </label>
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+                <button type="submit" [disabled]="isLoading">
+
+                    @if (isLoading) {
+                        Connexion en cours...
+                    } @else {
+                        Se connecter
+                        <i class="fa-solid fa-arrow-right"></i>
+                    }
+
+                </button>
+
+
+                <!-- SECURITY NOTE -->
+                <div class="security-note">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Vos accès sont limités aux droits de votre compte.
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <footer>
+            Besoin d’aide ?
+            <a href="#">Contactez votre administrateur.</a>
+        </footer>
+
+    </div>
+
+</div>
