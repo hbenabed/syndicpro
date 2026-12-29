@@ -1,7 +1,6 @@
-
 import { Injectable, inject } from '@angular/core';
-import { Observable, of, throwError } from 'rxjs';
-import { delay, tap } from 'rxjs/operators';
+import { Observable, tap } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 
 import { AuthState, User } from './auth-state';
 
@@ -15,32 +14,27 @@ export interface LoginRequest {
 })
 export class Auth {
 
+  private http = inject(HttpClient);
   private authState = inject(AuthState);
 
-  // Temporary mock authentication
-  login(credentials: LoginRequest): Observable<User> {
+  private apiUrl = 'http://localhost:8080/api/auth';
 
-    const mockUser: User = {
-      id: 1,
-      email: 'admin@example.com',
-      firstName: 'Admin',
-      lastName: 'User',
-    };
+login(credentials: LoginRequest): Observable<User> {
+  return this.http.post<User>(
+    `${this.apiUrl}/login`,
+    credentials
+  ).pipe(
+    tap(user => this.authState.setUser(user))
+  );
+}
 
-    if (
-      credentials.email !== 'admin@example.com' ||
-      credentials.password !== 'password123'
-    ) {
-      return throwError(() => new Error('Invalid email or password'));
-    }
+  logout(): Observable<void> {
 
-    return of(mockUser).pipe(
-      delay(1000),
-      tap(user => this.authState.setUser(user))
+    return this.http.post<void>(
+      `${this.apiUrl}/logout`,
+      {}
+    ).pipe(
+      tap(() => this.authState.clearUser())
     );
-  }
-
-  logout(): void {
-    this.authState.clearUser();
   }
 }
