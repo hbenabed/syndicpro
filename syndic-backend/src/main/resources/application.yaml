@@ -2,14 +2,8 @@ spring:
   application:
     name: syndic-backend
 
-  datasource:
-    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5433}/${POSTGRES_DB:syndic_db}
-    username: ${POSTGRES_USER:syndic_user}
-    password: ${POSTGRES_PASSWORD}
-  jpa:
-    hibernate:
-      ddl-auto: validate
-    open-in-view: false
+  profiles:
+    default: dev
 
   flyway:
     enabled: true
